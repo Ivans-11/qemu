@@ -29,8 +29,7 @@ class RK3588RKNPU(LinuxKernelTest):
         'initcall_blacklist=rk_gmac_dwmac_driver_init'
     )
 
-    @skipIfMissingEnv('QEMU_TEST_RKNPU_ATTENTION_INITRAMFS')
-    def test_attention_kv(self):
+    def boot_workload(self, initramfs, name, modes):
         # Build the initramfs from tests/rknpu/README.rst.
         self.set_machine('rk3588-evb')
         self.require_accelerator('tcg')
@@ -39,13 +38,24 @@ class RK3588RKNPU(LinuxKernelTest):
         self.vm.add_args(
             '-accel', 'tcg', '-smp', '4', '-m', '2G',
             '-kernel', self.ASSET_KERNEL.fetch(),
-            '-initrd', os.environ['QEMU_TEST_RKNPU_ATTENTION_INITRAMFS'],
+            '-initrd', initramfs,
             '-append', self.KERNEL_COMMAND_LINE,
             '-display', 'none', '-monitor', 'none', '-no-reboot')
         self.vm.launch()
-        for marker in ('gqa', 'mha', 'mask', 'GUEST'):
+        for marker in (*modes, 'GUEST'):
             self.wait_for_regex_console_pattern(
-                'ATTENTION %s PASS' % marker, 'FAIL|Kernel panic', timeout=120)
+                '%s %s PASS' % (name, marker),
+                'FAIL|Kernel panic', timeout=120)
+
+    @skipIfMissingEnv('QEMU_TEST_RKNPU_ATTENTION_INITRAMFS')
+    def test_attention_kv(self):
+        self.boot_workload(os.environ['QEMU_TEST_RKNPU_ATTENTION_INITRAMFS'],
+                           'ATTENTION', ('gqa', 'mha', 'mask'))
+
+    @skipIfMissingEnv('QEMU_TEST_RKNPU_MOE_INITRAMFS')
+    def test_moe(self):
+        self.boot_workload(os.environ['QEMU_TEST_RKNPU_MOE_INITRAMFS'],
+                           'MOE', ('resident', 'streaming'))
 
     def test_aarch64_rk3588_rknpu_yolov8n(self):
         kernel_path = self.ASSET_KERNEL.fetch()

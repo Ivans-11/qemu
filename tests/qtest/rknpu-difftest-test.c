@@ -96,5 +96,9 @@ int main(int argc, char **argv)
     qtest_add_data_func("/rknpu-difftest/tf32", "tf32", test_fixture);
     qtest_add_data_func("/rknpu-difftest/gqa", "gqa", test_fixture);
     qtest_add_data_func("/rknpu-difftest/mha", "mha", test_fixture);
+    qtest_add_data_func("/rknpu-difftest/moe-resident", "moe-resident",
+                        test_fixture);
+    qtest_add_data_func("/rknpu-difftest/moe-streaming", "moe-streaming",
+                        test_fixture);
     return g_test_run();
 }

@@ -94,6 +94,7 @@ def acquisition(source):
             current = {
                 "id": record["submit"],
                 "domain": record["domain"],
+                "task_buffer": record["task_buffer"],
                 "core_mask": record["core_mask"],
                 "before": {},
                 "after": {},
@@ -381,6 +382,7 @@ def resolve_buffer(check, buffers, submit):
 
 def operations(source, destination, description, session):
     buffers, submits = acquisition(source)
+    task_buffers = {s["task_buffer"] for s in submits}
     checks = list(description.get("checks", []))
     if description.get("sync_outputs"):
         checks.extend(
@@ -438,6 +440,15 @@ def operations(source, destination, description, session):
                 )
             elif not cached:
                 covered = bytearray(len(data))
+                # These allocations hold host/driver task descriptors, not
+                # NPU tensors. Identify them from the submitted task object.
+                if identifier in task_buffers:
+                    if data != previous[identifier]:
+                        operations.append({
+                            "op": "write-memory", "buffer": identifier,
+                            "offset": 0, "data": save_data(destination, data),
+                        })
+                    covered[:] = b"\1" * len(data)
                 for update in description.get("cpu_writes", []):
                     if update["submit"] != submit["id"]:
                         continue

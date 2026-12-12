@@ -352,6 +352,18 @@ int ioctl(int fd, unsigned long request, ...)
     }
     if (submit) {
         struct rknpu_submit *s = arg;
+        struct buffer *tasks = NULL;
+
+        for (size_t i = 0; i < buffer_count; i++) {
+            if (buffers[i].used && buffers[i].fd == fd &&
+                buffers[i].mem.obj_addr == s->task_obj_addr) {
+                tasks = &buffers[i];
+                break;
+            }
+        }
+        if (!tasks) {
+            fail("unknown task descriptor buffer");
+        }
         if (s->flags &
             (RKNPU_JOB_NONBLOCK | RKNPU_JOB_FENCE_IN | RKNPU_JOB_FENCE_OUT)) {
             fail("asynchronous submit needs completion tracking");
@@ -359,8 +371,8 @@ int ioctl(int fd, unsigned long request, ...)
         ++sequence;
         fprintf(events,
                 "{\"event\":\"submit_begin\",\"submit\":%u,\"fd\":%d,"
-                "\"core_mask\":%u,\"domain\":%u}\n",
-                sequence, fd, s->core_mask, s->iommu_domain_id);
+                "\"core_mask\":%u,\"domain\":%u,\"task_buffer\":%u}\n",
+                sequence, fd, s->core_mask, s->iommu_domain_id, tasks->id);
         snapshot(fd, "before");
         marker("begin");
     }

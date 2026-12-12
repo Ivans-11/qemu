@@ -23,7 +23,8 @@ samples from the QEMU source directory::
 
 The samples cover FP16 matrix multiplication (``D = A * B``), fused DPU
 addition (``D = A * B + C``), W4A4/W4A8 Split-K partials, BF16/TF32
-matrix multiplication, and GQA/MHA prefill with two decode steps.
+matrix multiplication, GQA/MHA prefill with two decode steps, and MoE
+expert weights in resident and streaming modes.
 They compare tensors and completion registers
 against recordings from an Orange Pi 5 Plus using vendor rknpu 0.9.6.
 These tests run on the host without a board or guest image.
@@ -253,6 +254,35 @@ Copy the initramfs to the host and select the functional test::
       build/run python3 tests/functional/aarch64/test_rk3588_rknpu.py \
       RK3588RKNPU.test_attention_kv
 
+MoE experts
+~~~~~~~~~~~
+
+``rknpu2-moe.c`` uses the same library and build options as the attention
+example. It runs three tokens through three W4 experts (hidden and
+intermediate width 64, top-2 routing), with a CPU reference tolerance of
+0.001. ``resident`` submits the batch with all expert weights loaded;
+``streaming`` reads packed expert files into two reusable slots::
+
+  sudo python3 capture.py --output /path/to/moe \
+      --preload ./capture-rknpu.so -- ./rknpu2-moe /path/to/moe streaming
+
+The CPU selects and records top-k routes, quantizes input, evaluates
+SwiGLU and combines the expert outputs. NPU tasks gather rows and perform
+gate/up and down matrix multiplications. The sample also checks invalid
+expert/slot indices, missing files and truncated records. Missing weights
+are a loader error; the slot API requires import before selection.
+
+Export with the generated ``checks.json``, from ``tests/rknpu/``::
+
+  python3 export/export.py /path/to/moe /path/to/new-trace \
+      --checks /path/to/moe/checks.json
+
+The two MoE fixtures compare the gathered/quantized expert task chain's
+NPU results byte for byte. The Linux functional test also runs CPU routing
+and reduction. Build its initramfs as in the attention example, substituting
+``rknpu2-moe.c``, then run ``RK3588RKNPU.test_moe`` with
+``QEMU_TEST_RKNPU_MOE_INITRAMFS`` pointing to that initramfs.
+
 RKNN Runtime
 ~~~~~~~~~~~~
 
@@ -367,7 +397,9 @@ For cached vendor buffers, the first mapping supplies initial contents.
 calls record output references. For Rocket, ``FINI_BO`` records CPU writes
 and successful ``PREP_BO`` calls record synchronized outputs.
 
-For uncached vendor buffers, describe CPU updates between submissions in
+Vendor task descriptor buffers are identified from the submitted task object;
+the exporter records their updates automatically. For other uncached vendor
+buffers, describe CPU updates between submissions in
 the top-level ``cpu_writes`` array. For example, an update to the first
 64 bytes of a buffer before submission 2 is described by::
 
