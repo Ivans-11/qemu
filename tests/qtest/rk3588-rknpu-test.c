@@ -1349,6 +1349,8 @@ static void test_rk3588_rknpu_matmul_fp16_weight_groups(void)
                                   INPUT_CHANNELS * 2);
     rk3588_rknn_patch_fp16_regcmd(commands, 0x0201, 0x1038,
                                   (1 << 24) | (1 << 16) | OUTPUT_CHANNELS);
+    rk3588_rknn_patch_fp16_regcmd(commands, 0x0201, 0x1044,
+                                  INPUT_CHANNELS / 32);
     rk3588_rknn_patch_fp16_regcmd(commands, 0x0201, 0x1088,
                                   INPUT_CHANNELS);
     rk3588_rknn_patch_fp16_regcmd(commands, 0x0801, 0x3018,
@@ -3311,6 +3313,77 @@ static void test_rk3588_rknpu_dpu_rdma_fp16_lut(void)
     }
     g_assert_cmphex(rk3588_rknn_read_pc(qts, RKNN_PC_TASK_STATUS), ==,
                     RKNN_TASK_STATUS_SUCCESS);
+    qtest_quit(qts);
+}
+
+static void test_rk3588_rknpu_dpu_rdma_fp16_lut_ranges(void)
+{
+    static const int positions[] = {
+        -16, 0, 16, 4096, 8192, 12288, 16384, 24576,
+    };
+    static const unsigned int expected[][8] = {
+        { 100, 100, 100, 228, 356, 484, 856, 612 },
+        { 600, 100, 100, 228, 600, 728, 856, 1112 },
+    };
+    static const int16_t codes[] = { -32768, -2, -1, 0, 1, 2, 16, 32767 };
+    static const uint16_t signed_expected[] = {
+        0xbc00, 0xb800, 0x8400, 0x8400, 0x8000, 0x8000, 0x4400, 0x4400,
+    };
+    QTestState *qts = rk3588_qtest_start_rknpu();
+
+    for (unsigned int test = 0; test < 3; test++) {
+        uint64_t commands[RK3588_RKNN_DPU_RDMA_FP16_COMMANDS];
+        uint16_t input[8], output[8];
+
+        rk3588_rknpu_reset_fixture(qts);
+        rk3588_rknn_make_dpu_rdma_fp16_lut_regcmd(commands);
+#define PATCH_LUT(_reg, _value) \
+        rk3588_rknn_patch_regcmd(commands, ARRAY_SIZE(commands), \
+                                 RKNN_REGCMD_TARGET_DPU, (_reg), (_value))
+        PATCH_LUT(0x4064, 0);
+        PATCH_LUT(0x4068, 0x3c000000);
+        PATCH_LUT(0x4080, 0);
+        PATCH_LUT(0x4108, test == 0 ? 0x08 : 0x78);
+        PATCH_LUT(0x4110, test == 2 ? 0xffffc000 : 0);
+        PATCH_LUT(0x4114, test == 2 ? 0 : 16384);
+        PATCH_LUT(0x4118, test == 2 ? 0 : 8192);
+        PATCH_LUT(0x411c, test == 2 ? 16384 : 24576);
+#undef PATCH_LUT
+        for (unsigned int table = 0; table < 2; table++) {
+            qtest_writel(qts, RK3588_RKNN0_DPU_BASE + 0x100,
+                         (2 | table) << 16);
+            for (unsigned int i = 0; i < RK3588_RKNN_DPU_LUT_ENTRIES; i++) {
+                uint16_t value = test == 2 ? codes[i % ARRAY_SIZE(codes)] :
+                                           (table ? 600 : 100) + i;
+                qtest_writel(qts, RK3588_RKNN0_DPU_BASE + 0x104, value);
+            }
+        }
+        for (unsigned int i = 0; i < ARRAY_SIZE(input); i++) {
+            int value = test == 2 ? i * 16 : positions[i];
+            uint16_t bits = value ?
+                rk3588_rknn_half_from_uint32(ABS(value)) : 0;
+
+            input[i] = cpu_to_le16(bits | (value < 0 ? 0x8000 : 0));
+        }
+        rk3588_rknn_prepare_dpu_rdma_fp16_lut(qts, commands, input);
+        /* An aligned command file can end in NOP after BLOCK_ENABLE. */
+        qtest_writeq(qts, RK3588_RKNN_MATMUL_REGCMD_ADDR + sizeof(commands),
+                     0x0001000000000000ULL);
+        qtest_writeq(qts, RK3588_RKNN_MATMUL_REGCMD_ADDR + sizeof(commands) + 8,
+                     0);
+        qtest_writel(qts, RK3588_RKNN0_PC_BASE + RKNN_PC_REGISTER_AMOUNTS,
+                     rk3588_rknn_register_amount(ARRAY_SIZE(commands) + 2));
+        rk3588_rknn_run_matmul(qts);
+        qtest_memread(qts, RK3588_RKNN_MATMUL_OUTPUT_ADDR0 + 0x800,
+                      output, sizeof(output));
+        for (unsigned int i = 0; i < ARRAY_SIZE(output); i++) {
+            uint16_t bits = test == 2 ? signed_expected[i] :
+                rk3588_rknn_half_from_uint32(expected[test][i]) - (15 << 10);
+
+            g_assert_cmphex(le16_to_cpu(output[i]), ==, bits);
+        }
+        rk3588_rknn_assert_pc(qts, RKNN_TASK_STATUS_SUCCESS, 0x100);
+    }
     qtest_quit(qts);
 }
 
@@ -10944,6 +11017,8 @@ int main(int argc, char **argv)
                    test_rk3588_rknpu_dpu_rdma_fp16_lut);
     qtest_add_func("/rk3588/rknpu-dpu-rdma-fp16-lut-controls",
                    test_rk3588_rknpu_dpu_rdma_fp16_lut_controls);
+    qtest_add_func("/rk3588/rknpu-dpu-rdma-fp16-lut-ranges",
+                   test_rk3588_rknpu_dpu_rdma_fp16_lut_ranges);
     qtest_add_func("/rk3588/rknpu-dpu-rdma-int8-to-fp16-iommu",
                    test_rk3588_rknpu_dpu_rdma_int8_to_fp16_iommu);
     qtest_add_func("/rk3588/rknpu-matmul-slave",

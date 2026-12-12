@@ -94,5 +94,7 @@ int main(int argc, char **argv)
     qtest_add_data_func("/rknpu-difftest/w4a8", "w4a8", test_fixture);
     qtest_add_data_func("/rknpu-difftest/bf16", "bf16", test_fixture);
     qtest_add_data_func("/rknpu-difftest/tf32", "tf32", test_fixture);
+    qtest_add_data_func("/rknpu-difftest/gqa", "gqa", test_fixture);
+    qtest_add_data_func("/rknpu-difftest/mha", "mha", test_fixture);
     return g_test_run();
 }

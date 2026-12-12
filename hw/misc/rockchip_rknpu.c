@@ -864,11 +864,11 @@ static bool rockchip_rknn_fetch_register_file(RockchipRKNNCoreState *s,
         if (!command) {
             continue;
         }
-        if (file->block_enable) {
-            return false;
-        }
         if (rockchip_rknn_regcmd_is_nop(target)) {
             continue;
+        }
+        if (file->block_enable) {
+            return false;
         }
         if (target == ROCKCHIP_RKNN_REGCMD_PRE_ENABLE) {
             file->pre_enable = true;
@@ -2227,6 +2227,17 @@ static bool rockchip_rknn_dpu_rdma_int16_unpool_is_supported(
            !rdma->ew_surface_notch;
 }
 
+static bool rockchip_rknn_fp16_lut_controls_supported(
+    const RockchipRKNNDPUConfig *dpu)
+{
+    return (dpu->lut_cfg & ~0x70U) == 8 &&
+           dpu->lut_info == 0x00050500 &&
+           (int32_t)dpu->lut_le_start < (int32_t)dpu->lut_le_end &&
+           (int32_t)dpu->lut_lo_start < (int32_t)dpu->lut_lo_end &&
+           !dpu->lut_le_slope_scale && !dpu->lut_le_slope_shift &&
+           !dpu->lut_lo_slope_scale && !dpu->lut_lo_slope_shift;
+}
+
 static bool rockchip_rknn_dpu_rdma_fp16_lut_is_supported(
     const RockchipRKNNPipelineTask *task,
     const RockchipRKNNDPUStageSnapshot *stage)
@@ -2247,15 +2258,11 @@ static bool rockchip_rknn_dpu_rdma_fp16_lut_is_supported(
            !(stage->bn_mul_cfg & 0xffffU) &&
            dpu->ew_cfg == 0x302 &&
            !stage->ew_cvt_offset && stage->ew_cvt_scale == 1 &&
-           dpu->out_cvt_offset == 1 && dpu->out_cvt_scale == 1 &&
+           dpu->out_cvt_scale == 1 &&
            !dpu->out_cvt_shift && !stage->out_cvt_round &&
            dpu->out_cvt_minus_exp == 15 &&
            !dpu->out_cvt_type && dpu->out_fp32_to_fp16 &&
-           dpu->lut_cfg == 0x68 && dpu->lut_info == 0x00050500 &&
-           dpu->lut_le_start == 0xffffc000 && !dpu->lut_le_end &&
-           !dpu->lut_lo_start && dpu->lut_lo_end == 0x00004000 &&
-           !dpu->lut_le_slope_scale && !dpu->lut_le_slope_shift &&
-           !dpu->lut_lo_slope_scale && !dpu->lut_lo_slope_shift &&
+           rockchip_rknn_fp16_lut_controls_supported(dpu) &&
            rockchip_rknn_dpu_surface_add_matches_output(dpu) &&
            rockchip_rknn_dpu_rdma_fp16_layout_is_supported(rdma) &&
            rockchip_rknn_dpu_rdma_fp16_padding_is_supported(rdma) &&
@@ -2371,15 +2378,11 @@ static bool rockchip_rknn_dpu_fp16_lut_is_supported(
 {
     return dpu->output_precision == 2 && dpu->ew_cfg == 0x302 &&
            !stage->ew_cvt_offset && stage->ew_cvt_scale == 1 &&
-           dpu->out_cvt_offset == 1 && dpu->out_cvt_scale == 1 &&
+           dpu->out_cvt_scale == 1 &&
            !dpu->out_cvt_shift && dpu->out_cvt_minus_exp == 15 &&
            !dpu->out_cvt_type &&
            dpu->out_fp32_to_fp16 && !stage->out_cvt_round &&
-           dpu->lut_cfg == 0x68 && dpu->lut_info == 0x00050500 &&
-           dpu->lut_le_start == 0xffffc000 && !dpu->lut_le_end &&
-           !dpu->lut_lo_start && dpu->lut_lo_end == 0x00004000 &&
-           !dpu->lut_le_slope_scale && !dpu->lut_le_slope_shift &&
-           !dpu->lut_lo_slope_scale && !dpu->lut_lo_slope_shift;
+           rockchip_rknn_fp16_lut_controls_supported(dpu);
 }
 
 static bool rockchip_rknn_float_brdma_layout_is_supported(
@@ -3408,8 +3411,15 @@ static RockchipRKNNExecutionMode rockchip_rknn_execution_mode(
         *reason = "cna-storage-layout";
         return ROCKCHIP_RKNN_EXECUTION_UNSUPPORTED;
     }
-    if (task->core.width != task->dpu.output.width ||
-        task->core.height != task->dpu.output.height ||
+    bool int32_reshape = !task->cna.input_precision &&
+        !task->core.depthwise && task->dpu.output_precision == 4 &&
+        !(task->enabled_blocks & ROCKCHIP_RKNN_BLOCK_DPU_RDMA) &&
+        (uint64_t)task->core.width * task->core.height ==
+        (uint64_t)task->dpu.output.width * task->dpu.output.height;
+
+    if ((!int32_reshape &&
+         (task->core.width != task->dpu.output.width ||
+          task->core.height != task->dpu.output.height)) ||
         (task->core.channels != task->dpu.output.channels &&
          !(rockchip_rknn_uses_fp16_line_output(task) &&
            ROUND_UP(task->core.channels, 16) ==
@@ -5246,7 +5256,11 @@ static bool rockchip_rknn_input_strides(
     uint64_t *surface_bytes)
 {
     const RockchipRKNNTensorView *view = &cna->input;
-    if (view->precision == 3 || view->precision == 7) {
+    if (((view->precision == 2 ||
+          (view->precision == 0 && !cna->conv_mode &&
+           (cna->cvt_con0 & ROCKCHIP_RKNN_CNA_CVT_BYPASS))) &&
+         !cna->nonalign_dma && !cna->argb_in) ||
+        view->precision == 3 || view->precision == 7) {
         int64_t units = sextract32(view->surface_stride, 0, 28) +
                         (int64_t)view->width * (cna->group_line_off ? 1 : 4);
 
@@ -5258,20 +5272,14 @@ static bool rockchip_rknn_input_strides(
         *surface_bytes = units * 16;
         return true;
     }
-    bool fp16_line = view->precision == 2 &&
-                     cna->group_line_off && !cna->nonalign_dma &&
-                     !cna->argb_in;
     size_t element_bytes = rockchip_rknn_precision_bytes(view->precision);
     int64_t surface_units =
-        (int64_t)sextract32(view->surface_stride, 0, 28) +
-        (fp16_line ? view->width : view->line_stride);
+        (int64_t)sextract32(view->surface_stride, 0, 28) + view->line_stride;
 
     if (surface_units < 0 || !element_bytes) {
         return false;
     }
-    /* FP16 with group line fetch off uses 16-byte line units. */
-    *line_bytes = (uint64_t)view->line_stride *
-                  (fp16_line ? 16 : sizeof(uint32_t));
+    *line_bytes = (uint64_t)view->line_stride * sizeof(uint32_t);
     *surface_bytes = surface_units * view->atom * element_bytes;
     return true;
 }
@@ -5429,7 +5437,11 @@ static bool rockchip_rknn_read_strided_input(
         return false;
     }
 
-    if (cna->input_precision == 3 || cna->input_precision == 6 ||
+    if (((cna->input_precision == 2 ||
+          (cna->input_precision == 0 && !cna->conv_mode &&
+           (cna->cvt_con0 & ROCKCHIP_RKNN_CNA_CVT_BYPASS))) &&
+         !cna->nonalign_dma && !cna->argb_in) ||
+        cna->input_precision == 3 || cna->input_precision == 6 ||
         cna->input_precision == 7) {
         return rockchip_rknn_read_cbuf_input(s, cna, input, surface_bytes);
     }
@@ -5717,18 +5729,30 @@ static uint16_t rockchip_rknn_dpu_fp16_lut_apply(
     unsigned int index_select;
     unsigned int lut_index;
     unsigned int fraction;
-    uint64_t interpolated;
-    uint64_t converted;
+    int64_t interpolated;
+    int64_t converted;
     float32 result;
-    uint16_t bits;
+    bool le_hit = fixed >= (int32_t)dpu->lut_le_start &&
+                  fixed < (int32_t)dpu->lut_le_end;
+    bool lo_hit = fixed >= (int32_t)dpu->lut_lo_start &&
+                  fixed < (int32_t)dpu->lut_lo_end;
 
-    if (fixed < 0) {
-        table = 0;
+    if (le_hit != lo_hit) {
+        table = lo_hit;
+    } else if (fixed < (int32_t)dpu->lut_le_start &&
+               fixed < (int32_t)dpu->lut_lo_start) {
+        table = extract32(dpu->lut_cfg, 4, 1);
+    } else if (fixed >= (int32_t)dpu->lut_le_end &&
+               fixed >= (int32_t)dpu->lut_lo_end) {
+        table = extract32(dpu->lut_cfg, 5, 1);
+    } else {
+        table = extract32(dpu->lut_cfg, 6, 1);
+    }
+    if (!table) {
         start = dpu->lut_le_start;
         end = dpu->lut_le_end;
         index_select = extract32(dpu->lut_info, 8, 8);
     } else {
-        table = 1;
         start = dpu->lut_lo_start;
         end = dpu->lut_lo_end;
         index_select = extract32(dpu->lut_info, 16, 8);
@@ -5746,28 +5770,30 @@ static uint16_t rockchip_rknn_dpu_fp16_lut_apply(
     }
     if (lut_index >= ROCKCHIP_RKNN_LUT_ENTRIES - 1) {
         interpolated =
-            s->execution_lut[table][ROCKCHIP_RKNN_LUT_ENTRIES - 1];
+            (int16_t)s->execution_lut[table][ROCKCHIP_RKNN_LUT_ENTRIES - 1];
     } else {
-        uint64_t denominator = 1U << index_select;
-        uint64_t numerator =
-            (uint64_t)s->execution_lut[table][lut_index] *
+        int64_t denominator = 1U << index_select;
+        int64_t numerator =
+            (int16_t)s->execution_lut[table][lut_index] *
                 (denominator - fraction) +
-            (uint64_t)s->execution_lut[table][lut_index + 1] * fraction;
+            (int64_t)(int16_t)s->execution_lut[table][lut_index + 1] * fraction;
 
-        interpolated = table == 0 ? numerator / denominator :
-                                    numerator / denominator + 1;
+        interpolated = numerator >> index_select;
     }
     converted = interpolated * dpu->out_cvt_scale;
-    if (table == 0) {
-        converted += dpu->out_cvt_offset;
+    converted += (int32_t)dpu->out_cvt_offset;
+    /* The LUT integer converter normalizes zero with exponent 17. */
+    if (!converted) {
+        result = float32_scalbn(float32_one,
+                               17 - (int)dpu->out_cvt_minus_exp, status);
+        return float16_val(float32_to_float16(result, true, status));
+    }
+    if (converted == 1 || converted == -1) {
+        return converted < 0 ? 0x8000 : 0;
     }
     result = int64_to_float32(converted, status);
     result = float32_scalbn(result, -(int)dpu->out_cvt_minus_exp, status);
-    bits = float16_val(float32_to_float16(result, true, status));
-    if (bits && bits < 0x400) {
-        bits = 0x400;
-    }
-    return bits;
+    return float16_val(float32_to_float16(result, true, status));
 }
 
 static bool rockchip_rknn_write_fp16_line_output(
@@ -6022,10 +6048,11 @@ static RockchipRKNNExecutionResult rockchip_rknn_execute_float(
     const bool compact_input = rockchip_rknn_cna_fp16_compact(&task->cna);
     const bool interleaved_input =
         rockchip_rknn_cna_fp16_interleaved(&task->cna);
-    const bool compact_weights = !task->core.quantify && !bf16 && !tf32;
+    const bool compact_weights = !task->core.quantify && !bf16 && !tf32 &&
+        (compact_input || interleaved_input || task->core.depthwise);
     const bool line_output =
         rockchip_rknn_uses_fp16_line_output(task);
-    const bool compact_output = compact_weights &&
+    const bool compact_output = !task->core.quantify && !bf16 && !tf32 &&
                                 !task->dpu.output.surface_stride &&
                                 !line_output;
     const unsigned int valid_channels = bf16 || tf32 ? task->core.channels :
@@ -7245,71 +7272,13 @@ static RockchipRKNNExecutionResult rockchip_rknn_execute_dpu_rdma_fp16_lut(
                     make_float16(input_bits), true, &status);
                 float32 multiplier = float16_to_float32(
                     make_float16(stage->bn_mul_cfg >> 16), true, &status);
-                int32_t fixed;
-                int32_t start;
-                int32_t end;
-                int64_t offset;
-                unsigned int table;
-                unsigned int index_select;
-                unsigned int lut_index;
-                unsigned int fraction;
-                uint64_t interpolated;
-                uint64_t converted;
-                float32 result;
-                uint16_t bits;
 
                 value = float32_add(
                     float32_mul(value, multiplier, &status),
                     make_float32(stage->bn_alu_operand), &status);
-                fixed = float32_to_int32(value, &status);
-                if (fixed < 0) {
-                    table = 0;
-                    start = task->dpu.lut_le_start;
-                    end = task->dpu.lut_le_end;
-                    index_select = extract32(task->dpu.lut_info, 8, 8);
-                } else {
-                    table = 1;
-                    start = task->dpu.lut_lo_start;
-                    end = task->dpu.lut_lo_end;
-                    index_select = extract32(task->dpu.lut_info, 16, 8);
-                }
-                if (fixed <= start) {
-                    lut_index = 0;
-                    fraction = 0;
-                } else if (fixed >= end) {
-                    lut_index = ROCKCHIP_RKNN_LUT_ENTRIES - 1;
-                    fraction = 0;
-                } else {
-                    offset = (int64_t)fixed - start;
-                    lut_index = offset >> index_select;
-                    fraction = offset & ((1U << index_select) - 1);
-                }
-                if (lut_index >= ROCKCHIP_RKNN_LUT_ENTRIES - 1) {
-                    interpolated = s->execution_lut[table]
-                                         [ROCKCHIP_RKNN_LUT_ENTRIES - 1];
-                } else {
-                    uint64_t denominator = 1U << index_select;
-                    uint64_t numerator =
-                        (uint64_t)s->execution_lut[table][lut_index] *
-                            (denominator - fraction) +
-                        (uint64_t)s->execution_lut[table][lut_index + 1] *
-                        fraction;
+                uint16_t bits = rockchip_rknn_dpu_fp16_lut_apply(
+                    s, &task->dpu, &status, value);
 
-                    interpolated = table == 0 ?
-                        numerator / denominator :
-                        numerator / denominator + 1;
-                }
-                converted = interpolated * task->dpu.out_cvt_scale;
-                if (table == 0) {
-                    converted += task->dpu.out_cvt_offset;
-                }
-                result = int64_to_float32(converted, &status);
-                result = float32_scalbn(
-                    result, -(int)task->dpu.out_cvt_minus_exp, &status);
-                bits = float16_val(float32_to_float16(result, true, &status));
-                if (bits && bits < 0x400) {
-                    bits = 0x400;
-                }
                 output[output_index] = cpu_to_le16(bits);
             }
         }
@@ -8633,7 +8602,7 @@ static RockchipRKNNExecutionResult rockchip_rknn_execute_pipeline(
                         rockchip_rknn_saturate_i8(value);
                 } else {
                     output[output_channel_offsets[out] +
-                        (row * task->dpu.output.width + column) *
+                        (row * task->core.width + column) *
                             task->dpu.output.atom] =
                         cpu_to_le32(int128_getlo(value));
                 }
@@ -8682,7 +8651,7 @@ static RockchipRKNNExecutionResult rockchip_rknn_execute_pipeline(
 
             for (unsigned int channel = 0; channel < 32; channel++) {
                 size_t index = rockchip_rknn_feature_index(
-                    task->dpu.output.width, task->dpu.output.height,
+                    task->core.width, task->core.height,
                     task->dpu.output.atom, channel_base + channel, row,
                     column);
 

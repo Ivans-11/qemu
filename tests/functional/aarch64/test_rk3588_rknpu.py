@@ -4,7 +4,9 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-from qemu_test import Asset, LinuxKernelTest
+import os
+
+from qemu_test import Asset, LinuxKernelTest, skipIfMissingEnv
 
 
 class RK3588RKNPU(LinuxKernelTest):
@@ -26,6 +28,24 @@ class RK3588RKNPU(LinuxKernelTest):
         'rdinit=/init loglevel=8 '
         'initcall_blacklist=rk_gmac_dwmac_driver_init'
     )
+
+    @skipIfMissingEnv('QEMU_TEST_RKNPU_ATTENTION_INITRAMFS')
+    def test_attention_kv(self):
+        # Build the initramfs from tests/rknpu/README.rst.
+        self.set_machine('rk3588-evb')
+        self.require_accelerator('tcg')
+        self.vm.set_machine('rk3588-evb,rknpu=on')
+        self.vm.set_console()
+        self.vm.add_args(
+            '-accel', 'tcg', '-smp', '4', '-m', '2G',
+            '-kernel', self.ASSET_KERNEL.fetch(),
+            '-initrd', os.environ['QEMU_TEST_RKNPU_ATTENTION_INITRAMFS'],
+            '-append', self.KERNEL_COMMAND_LINE,
+            '-display', 'none', '-monitor', 'none', '-no-reboot')
+        self.vm.launch()
+        for marker in ('gqa', 'mha', 'mask', 'GUEST'):
+            self.wait_for_regex_console_pattern(
+                'ATTENTION %s PASS' % marker, 'FAIL|Kernel panic', timeout=120)
 
     def test_aarch64_rk3588_rknpu_yolov8n(self):
         kernel_path = self.ASSET_KERNEL.fetch()

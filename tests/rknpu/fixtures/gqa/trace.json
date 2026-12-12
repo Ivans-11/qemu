@@ -1,0 +1,1376 @@
+{
+  "format": "rk3588-npu-trace",
+  "version": 1,
+  "initial_state": "reset",
+  "buffers": [
+    {
+      "id": 1,
+      "size": 16384
+    },
+    {
+      "id": 2,
+      "size": 32768
+    },
+    {
+      "id": 3,
+      "size": 8192
+    },
+    {
+      "id": 4,
+      "size": 4096
+    },
+    {
+      "id": 5,
+      "size": 4096
+    },
+    {
+      "id": 6,
+      "size": 4096
+    },
+    {
+      "id": 7,
+      "size": 4096
+    },
+    {
+      "id": 8,
+      "size": 16384
+    },
+    {
+      "id": 9,
+      "size": 4096
+    }
+  ],
+  "operations": [
+    {
+      "op": "map",
+      "space": 0,
+      "buffer": 1,
+      "offset": 0,
+      "iova": 4294852608,
+      "size": 16384,
+      "permissions": "rw"
+    },
+    {
+      "op": "write-memory",
+      "buffer": 1,
+      "offset": 0,
+      "data": {
+        "file": "data/4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe.bin",
+        "size": 16384,
+        "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+      }
+    },
+    {
+      "op": "map",
+      "space": 0,
+      "buffer": 2,
+      "offset": 0,
+      "iova": 4292575232,
+      "size": 32768,
+      "permissions": "rw"
+    },
+    {
+      "op": "write-memory",
+      "buffer": 2,
+      "offset": 0,
+      "data": {
+        "file": "data/c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479.bin",
+        "size": 32768,
+        "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479"
+      }
+    },
+    {
+      "op": "map",
+      "space": 0,
+      "buffer": 3,
+      "offset": 0,
+      "iova": 4294893568,
+      "size": 8192,
+      "permissions": "rw"
+    },
+    {
+      "op": "write-memory",
+      "buffer": 3,
+      "offset": 0,
+      "data": {
+        "file": "data/9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47.bin",
+        "size": 8192,
+        "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+      }
+    },
+    {
+      "op": "map",
+      "space": 0,
+      "buffer": 4,
+      "offset": 0,
+      "iova": 4293959680,
+      "size": 4096,
+      "permissions": "rw"
+    },
+    {
+      "op": "write-memory",
+      "buffer": 4,
+      "offset": 0,
+      "data": {
+        "file": "data/ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7.bin",
+        "size": 4096,
+        "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+      }
+    },
+    {
+      "op": "map",
+      "space": 0,
+      "buffer": 5,
+      "offset": 0,
+      "iova": 4294504448,
+      "size": 4096,
+      "permissions": "rw"
+    },
+    {
+      "op": "write-memory",
+      "buffer": 5,
+      "offset": 0,
+      "data": {
+        "file": "data/ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7.bin",
+        "size": 4096,
+        "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+      }
+    },
+    {
+      "op": "map",
+      "space": 0,
+      "buffer": 6,
+      "offset": 0,
+      "iova": 4292571136,
+      "size": 4096,
+      "permissions": "rw"
+    },
+    {
+      "op": "write-memory",
+      "buffer": 6,
+      "offset": 0,
+      "data": {
+        "file": "data/ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7.bin",
+        "size": 4096,
+        "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+      }
+    },
+    {
+      "op": "map",
+      "space": 0,
+      "buffer": 7,
+      "offset": 0,
+      "iova": 4292567040,
+      "size": 4096,
+      "permissions": "rw"
+    },
+    {
+      "op": "write-memory",
+      "buffer": 7,
+      "offset": 0,
+      "data": {
+        "file": "data/ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7.bin",
+        "size": 4096,
+        "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+      }
+    },
+    {
+      "op": "map",
+      "space": 0,
+      "buffer": 8,
+      "offset": 0,
+      "iova": 4292542464,
+      "size": 16384,
+      "permissions": "rw"
+    },
+    {
+      "op": "write-memory",
+      "buffer": 8,
+      "offset": 0,
+      "data": {
+        "file": "data/4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe.bin",
+        "size": 16384,
+        "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+      }
+    },
+    {
+      "op": "map",
+      "space": 0,
+      "buffer": 9,
+      "offset": 0,
+      "iova": 4292538368,
+      "size": 4096,
+      "permissions": "rw"
+    },
+    {
+      "op": "write-memory",
+      "buffer": 9,
+      "offset": 0,
+      "data": {
+        "file": "data/ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7.bin",
+        "size": 4096,
+        "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 1,
+      "offset": 0,
+      "data": {
+        "file": "data/4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe.bin",
+        "size": 16384,
+        "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 2,
+      "offset": 0,
+      "data": {
+        "file": "data/c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479.bin",
+        "size": 32768,
+        "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 1,
+      "offset": 0,
+      "data": {
+        "file": "data/32ae53ac5ee929736a4361481a56bfa24aebd7825c99bbf2cc70ce7a2187f4c6.bin",
+        "size": 1024,
+        "sha256": "32ae53ac5ee929736a4361481a56bfa24aebd7825c99bbf2cc70ce7a2187f4c6"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 2,
+      "offset": 0,
+      "data": {
+        "file": "data/23fb771f9eccbb4753d942b4f4a8a85db08be2d654a0e1d7b09240b0bcacaaf2.bin",
+        "size": 8192,
+        "sha256": "23fb771f9eccbb4753d942b4f4a8a85db08be2d654a0e1d7b09240b0bcacaaf2"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 2,
+      "offset": 8192,
+      "data": {
+        "file": "data/be20bbc74e5221c446576661d1c2393b1a162d6d8ea65c3608b5aa7c600fbb94.bin",
+        "size": 64,
+        "sha256": "be20bbc74e5221c446576661d1c2393b1a162d6d8ea65c3608b5aa7c600fbb94"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 1,
+      "offset": 8192,
+      "data": {
+        "file": "data/fd7af717e34674781fa11d124b9117883b2fdbef46e5926b4e96776ebb7faffd.bin",
+        "size": 1024,
+        "sha256": "fd7af717e34674781fa11d124b9117883b2fdbef46e5926b4e96776ebb7faffd"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 2,
+      "offset": 16384,
+      "data": {
+        "file": "data/37de6c8a22de595851bd6b971f566cc4a78f0a2dc0bed30f1b3abb43fe49f735.bin",
+        "size": 8192,
+        "sha256": "37de6c8a22de595851bd6b971f566cc4a78f0a2dc0bed30f1b3abb43fe49f735"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 2,
+      "offset": 24576,
+      "data": {
+        "file": "data/be20bbc74e5221c446576661d1c2393b1a162d6d8ea65c3608b5aa7c600fbb94.bin",
+        "size": 64,
+        "sha256": "be20bbc74e5221c446576661d1c2393b1a162d6d8ea65c3608b5aa7c600fbb94"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 3,
+      "offset": 0,
+      "data": {
+        "file": "data/607d61b1889bb342d78cdce074123ae588ac31e96d4e17cec2e6b7817fefaa0f.bin",
+        "size": 4096,
+        "sha256": "607d61b1889bb342d78cdce074123ae588ac31e96d4e17cec2e6b7817fefaa0f"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 3,
+      "offset": 4096,
+      "data": {
+        "file": "data/3d3573b5dc23df5ec7d0455fdc683ead838333990c76627040b8f418c142581e.bin",
+        "size": 4096,
+        "sha256": "3d3573b5dc23df5ec7d0455fdc683ead838333990c76627040b8f418c142581e"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 9,
+      "offset": 0,
+      "data": {
+        "file": "data/e0af9f7704a522d2145b9838cd1d129d1c282cb967f74476ce04130082136782.bin",
+        "size": 4096,
+        "sha256": "e0af9f7704a522d2145b9838cd1d129d1c282cb967f74476ce04130082136782"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 8,
+      "offset": 0,
+      "data": {
+        "file": "data/1ee38f43258ec6f13c14a26bc10cfe5a8e2bb78461e3d42a558a0dd22e0cc31b.bin",
+        "size": 16384,
+        "sha256": "1ee38f43258ec6f13c14a26bc10cfe5a8e2bb78461e3d42a558a0dd22e0cc31b"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 4,
+      "offset": 0,
+      "data": {
+        "file": "data/e31eea9e3ecb232885fda86792a4ed8657c00bb8a8c16bc83a4738f09fe40fb8.bin",
+        "size": 1024,
+        "sha256": "e31eea9e3ecb232885fda86792a4ed8657c00bb8a8c16bc83a4738f09fe40fb8"
+      }
+    },
+    {
+      "op": "set-space",
+      "core": 0,
+      "space": 0
+    },
+    {
+      "op": "write32",
+      "address": 4255842320,
+      "value": 1
+    },
+    {
+      "op": "write32",
+      "address": 4255846404,
+      "value": 14
+    },
+    {
+      "op": "write32",
+      "address": 4255854596,
+      "value": 14
+    },
+    {
+      "op": "write32",
+      "address": 4255842320,
+      "value": 4292542464
+    },
+    {
+      "op": "write32",
+      "address": 4255842324,
+      "value": 55
+    },
+    {
+      "op": "write32",
+      "address": 4255842336,
+      "value": 768
+    },
+    {
+      "op": "write32",
+      "address": 4255842340,
+      "value": 768
+    },
+    {
+      "op": "write32",
+      "address": 4255842352,
+      "value": 28674
+    },
+    {
+      "op": "write32",
+      "address": 4255842356,
+      "value": 0
+    },
+    {
+      "op": "write32",
+      "address": 4255842312,
+      "value": 1
+    },
+    {
+      "op": "write32",
+      "address": 4255842312,
+      "value": 0
+    },
+    {
+      "op": "wait32",
+      "address": 4255842344,
+      "mask": 131071,
+      "value": 512
+    },
+    {
+      "op": "check32",
+      "address": 4255842344,
+      "mask": 131071,
+      "value": 512,
+      "label": "submit-1-core-0-status"
+    },
+    {
+      "op": "write32",
+      "address": 4255842340,
+      "value": 131071
+    },
+    {
+      "op": "check-memory",
+      "buffer": 5,
+      "spans": [
+        [
+          0,
+          1024
+        ]
+      ],
+      "data": {
+        "file": "data/ef28b4f601e88b647ee4045903ffae30a86123f1414aab8f5fdb11be640de44a.bin",
+        "size": 1024,
+        "sha256": "ef28b4f601e88b647ee4045903ffae30a86123f1414aab8f5fdb11be640de44a"
+      },
+      "compare": {},
+      "label": "submit-1-buffer-5"
+    },
+    {
+      "op": "write-memory",
+      "buffer": 5,
+      "offset": 0,
+      "data": {
+        "file": "data/3efadcae0fe28989d111ab6a7bd6af4ff07cd1bbc7f4637abb55284206a5b620.bin",
+        "size": 1024,
+        "sha256": "3efadcae0fe28989d111ab6a7bd6af4ff07cd1bbc7f4637abb55284206a5b620"
+      }
+    },
+    {
+      "op": "set-space",
+      "core": 0,
+      "space": 0
+    },
+    {
+      "op": "write32",
+      "address": 4255842320,
+      "value": 1
+    },
+    {
+      "op": "write32",
+      "address": 4255846404,
+      "value": 14
+    },
+    {
+      "op": "write32",
+      "address": 4255854596,
+      "value": 14
+    },
+    {
+      "op": "write32",
+      "address": 4255842320,
+      "value": 4292544256
+    },
+    {
+      "op": "write32",
+      "address": 4255842324,
+      "value": 549
+    },
+    {
+      "op": "write32",
+      "address": 4255842336,
+      "value": 768
+    },
+    {
+      "op": "write32",
+      "address": 4255842340,
+      "value": 768
+    },
+    {
+      "op": "write32",
+      "address": 4255842352,
+      "value": 28674
+    },
+    {
+      "op": "write32",
+      "address": 4255842356,
+      "value": 0
+    },
+    {
+      "op": "write32",
+      "address": 4255842312,
+      "value": 1
+    },
+    {
+      "op": "write32",
+      "address": 4255842312,
+      "value": 0
+    },
+    {
+      "op": "wait32",
+      "address": 4255842344,
+      "mask": 131071,
+      "value": 512
+    },
+    {
+      "op": "check32",
+      "address": 4255842344,
+      "mask": 131071,
+      "value": 512,
+      "label": "submit-2-core-0-status"
+    },
+    {
+      "op": "write32",
+      "address": 4255842340,
+      "value": 131071
+    },
+    {
+      "op": "check-memory",
+      "buffer": 6,
+      "spans": [
+        [
+          0,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "data": {
+        "file": "data/7cdf95efd6d2b5b98eea9733e39b7f584242ed3154fea0aed4aa77dce7e5a296.bin",
+        "size": 1024,
+        "sha256": "7cdf95efd6d2b5b98eea9733e39b7f584242ed3154fea0aed4aa77dce7e5a296"
+      },
+      "compare": {},
+      "label": "submit-2-buffer-6"
+    },
+    {
+      "op": "write-memory",
+      "buffer": 6,
+      "offset": 0,
+      "data": {
+        "file": "data/cf38189da9516558225f97fb69d028a0c183d704dd18be99279b5ddaeacf325d.bin",
+        "size": 512,
+        "sha256": "cf38189da9516558225f97fb69d028a0c183d704dd18be99279b5ddaeacf325d"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 6,
+      "offset": 512,
+      "data": {
+        "file": "data/a90dd1f02afc37f780ee38160f52a65ed27a9ac23c5a86ed26cb6f9a95669810.bin",
+        "size": 512,
+        "sha256": "a90dd1f02afc37f780ee38160f52a65ed27a9ac23c5a86ed26cb6f9a95669810"
+      }
+    },
+    {
+      "op": "set-space",
+      "core": 0,
+      "space": 0
+    },
+    {
+      "op": "write32",
+      "address": 4255842320,
+      "value": 1
+    },
+    {
+      "op": "write32",
+      "address": 4255846404,
+      "value": 14
+    },
+    {
+      "op": "write32",
+      "address": 4255854596,
+      "value": 14
+    },
+    {
+      "op": "write32",
+      "address": 4255842320,
+      "value": 4292553632
+    },
+    {
+      "op": "write32",
+      "address": 4255842324,
+      "value": 49
+    },
+    {
+      "op": "write32",
+      "address": 4255842336,
+      "value": 768
+    },
+    {
+      "op": "write32",
+      "address": 4255842340,
+      "value": 768
+    },
+    {
+      "op": "write32",
+      "address": 4255842352,
+      "value": 24578
+    },
+    {
+      "op": "write32",
+      "address": 4255842356,
+      "value": 0
+    },
+    {
+      "op": "write32",
+      "address": 4255842312,
+      "value": 1
+    },
+    {
+      "op": "write32",
+      "address": 4255842312,
+      "value": 0
+    },
+    {
+      "op": "wait32",
+      "address": 4255842344,
+      "mask": 131071,
+      "value": 512
+    },
+    {
+      "op": "check32",
+      "address": 4255842344,
+      "mask": 131071,
+      "value": 512,
+      "label": "submit-3-core-0-status"
+    },
+    {
+      "op": "write32",
+      "address": 4255842340,
+      "value": 131071
+    },
+    {
+      "op": "check-memory",
+      "buffer": 7,
+      "spans": [
+        [
+          0,
+          2048
+        ]
+      ],
+      "data": {
+        "file": "data/67a79dd930c675b298d8a92992ad65424f8d92b7420491d458e6800588c5f065.bin",
+        "size": 2048,
+        "sha256": "67a79dd930c675b298d8a92992ad65424f8d92b7420491d458e6800588c5f065"
+      },
+      "compare": {},
+      "label": "submit-3-buffer-7"
+    },
+    {
+      "op": "check-memory",
+      "buffer": 1,
+      "spans": [
+        [
+          0,
+          16384
+        ]
+      ],
+      "data": {
+        "file": "data/816baebeeeeea3d1f3771656f388365e0a872028028bf51bf6d7ca1d418eecae.bin",
+        "size": 16384,
+        "sha256": "816baebeeeeea3d1f3771656f388365e0a872028028bf51bf6d7ca1d418eecae"
+      },
+      "compare": {},
+      "label": "KV-3-tokens-K"
+    },
+    {
+      "op": "check-memory",
+      "buffer": 2,
+      "spans": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "data": {
+        "file": "data/d9e6c2683fe6a25baff434937c41f6f65ea38e3fe0a9d6ef6ccde200713624dc.bin",
+        "size": 32768,
+        "sha256": "d9e6c2683fe6a25baff434937c41f6f65ea38e3fe0a9d6ef6ccde200713624dc"
+      },
+      "compare": {},
+      "label": "KV-3-tokens-V"
+    },
+    {
+      "op": "write-memory",
+      "buffer": 1,
+      "offset": 0,
+      "data": {
+        "file": "data/2d4563cbc5105eb6782871c83c2db691bf884d28c9cb71e58c527d68c1dee7e6.bin",
+        "size": 1024,
+        "sha256": "2d4563cbc5105eb6782871c83c2db691bf884d28c9cb71e58c527d68c1dee7e6"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 2,
+      "offset": 0,
+      "data": {
+        "file": "data/ba7ef194eac2b2c3bd127a9fcbbec1cced246c5da3056702304fe408ec48b3a4.bin",
+        "size": 8192,
+        "sha256": "ba7ef194eac2b2c3bd127a9fcbbec1cced246c5da3056702304fe408ec48b3a4"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 2,
+      "offset": 8192,
+      "data": {
+        "file": "data/c4821d649c02aeab2fbffe336e773ca5c8b729dbc6fa15c5c3b7740490ae8ae4.bin",
+        "size": 64,
+        "sha256": "c4821d649c02aeab2fbffe336e773ca5c8b729dbc6fa15c5c3b7740490ae8ae4"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 1,
+      "offset": 8192,
+      "data": {
+        "file": "data/04a42f998f737accdfe134aeaae45dcab63e6c625cca58efa5d08aa7682a23ea.bin",
+        "size": 1024,
+        "sha256": "04a42f998f737accdfe134aeaae45dcab63e6c625cca58efa5d08aa7682a23ea"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 2,
+      "offset": 16384,
+      "data": {
+        "file": "data/91dd047e96f45c951db1be7d24837450ce7c48a8805900b9a5e5ff9c5dec1084.bin",
+        "size": 8192,
+        "sha256": "91dd047e96f45c951db1be7d24837450ce7c48a8805900b9a5e5ff9c5dec1084"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 2,
+      "offset": 24576,
+      "data": {
+        "file": "data/c4821d649c02aeab2fbffe336e773ca5c8b729dbc6fa15c5c3b7740490ae8ae4.bin",
+        "size": 64,
+        "sha256": "c4821d649c02aeab2fbffe336e773ca5c8b729dbc6fa15c5c3b7740490ae8ae4"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 3,
+      "offset": 0,
+      "data": {
+        "file": "data/935d093a4b83a561c6385f6c1d57a0f876017ab60b824046b35a53c48761788d.bin",
+        "size": 3072,
+        "sha256": "935d093a4b83a561c6385f6c1d57a0f876017ab60b824046b35a53c48761788d"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 3,
+      "offset": 4096,
+      "data": {
+        "file": "data/66ccfb5cd855436808e02339bf3f111890ef703fc28c0f5067a796beed8dceac.bin",
+        "size": 3072,
+        "sha256": "66ccfb5cd855436808e02339bf3f111890ef703fc28c0f5067a796beed8dceac"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 9,
+      "offset": 0,
+      "data": {
+        "file": "data/e0af9f7704a522d2145b9838cd1d129d1c282cb967f74476ce04130082136782.bin",
+        "size": 4096,
+        "sha256": "e0af9f7704a522d2145b9838cd1d129d1c282cb967f74476ce04130082136782"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 8,
+      "offset": 0,
+      "data": {
+        "file": "data/a8fae99ea24e7b66a417cd738d99f45370c0db61fa70c729d7ac773f9552c41c.bin",
+        "size": 16384,
+        "sha256": "a8fae99ea24e7b66a417cd738d99f45370c0db61fa70c729d7ac773f9552c41c"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 4,
+      "offset": 0,
+      "data": {
+        "file": "data/8d07e7fd2521c64ff68f58194bc631a09018ba9db619941aac71c595e6a7ee70.bin",
+        "size": 512,
+        "sha256": "8d07e7fd2521c64ff68f58194bc631a09018ba9db619941aac71c595e6a7ee70"
+      }
+    },
+    {
+      "op": "set-space",
+      "core": 0,
+      "space": 0
+    },
+    {
+      "op": "write32",
+      "address": 4255842320,
+      "value": 1
+    },
+    {
+      "op": "write32",
+      "address": 4255846404,
+      "value": 14
+    },
+    {
+      "op": "write32",
+      "address": 4255854596,
+      "value": 14
+    },
+    {
+      "op": "write32",
+      "address": 4255842320,
+      "value": 4292542464
+    },
+    {
+      "op": "write32",
+      "address": 4255842324,
+      "value": 55
+    },
+    {
+      "op": "write32",
+      "address": 4255842336,
+      "value": 768
+    },
+    {
+      "op": "write32",
+      "address": 4255842340,
+      "value": 768
+    },
+    {
+      "op": "write32",
+      "address": 4255842352,
+      "value": 28674
+    },
+    {
+      "op": "write32",
+      "address": 4255842356,
+      "value": 0
+    },
+    {
+      "op": "write32",
+      "address": 4255842312,
+      "value": 1
+    },
+    {
+      "op": "write32",
+      "address": 4255842312,
+      "value": 0
+    },
+    {
+      "op": "wait32",
+      "address": 4255842344,
+      "mask": 131071,
+      "value": 512
+    },
+    {
+      "op": "check32",
+      "address": 4255842344,
+      "mask": 131071,
+      "value": 512,
+      "label": "submit-4-core-0-status"
+    },
+    {
+      "op": "write32",
+      "address": 4255842340,
+      "value": 131071
+    },
+    {
+      "op": "check-memory",
+      "buffer": 5,
+      "spans": [
+        [
+          0,
+          512
+        ]
+      ],
+      "data": {
+        "file": "data/66f09ea972bd3de9588e31c8c1ae7baa29610c70a9baa72d9b59b014b1e98ab9.bin",
+        "size": 512,
+        "sha256": "66f09ea972bd3de9588e31c8c1ae7baa29610c70a9baa72d9b59b014b1e98ab9"
+      },
+      "compare": {},
+      "label": "submit-4-buffer-5"
+    },
+    {
+      "op": "write-memory",
+      "buffer": 5,
+      "offset": 0,
+      "data": {
+        "file": "data/75e5a917ee7816c1b03aa811c7cf6acaa04713db1d3ded14a6c97fd66948d0d1.bin",
+        "size": 512,
+        "sha256": "75e5a917ee7816c1b03aa811c7cf6acaa04713db1d3ded14a6c97fd66948d0d1"
+      }
+    },
+    {
+      "op": "set-space",
+      "core": 0,
+      "space": 0
+    },
+    {
+      "op": "write32",
+      "address": 4255842320,
+      "value": 1
+    },
+    {
+      "op": "write32",
+      "address": 4255846404,
+      "value": 14
+    },
+    {
+      "op": "write32",
+      "address": 4255854596,
+      "value": 14
+    },
+    {
+      "op": "write32",
+      "address": 4255842320,
+      "value": 4292544256
+    },
+    {
+      "op": "write32",
+      "address": 4255842324,
+      "value": 549
+    },
+    {
+      "op": "write32",
+      "address": 4255842336,
+      "value": 768
+    },
+    {
+      "op": "write32",
+      "address": 4255842340,
+      "value": 768
+    },
+    {
+      "op": "write32",
+      "address": 4255842352,
+      "value": 28676
+    },
+    {
+      "op": "write32",
+      "address": 4255842356,
+      "value": 0
+    },
+    {
+      "op": "write32",
+      "address": 4255842312,
+      "value": 1
+    },
+    {
+      "op": "write32",
+      "address": 4255842312,
+      "value": 0
+    },
+    {
+      "op": "wait32",
+      "address": 4255842344,
+      "mask": 131071,
+      "value": 512
+    },
+    {
+      "op": "check32",
+      "address": 4255842344,
+      "mask": 131071,
+      "value": 512,
+      "label": "submit-5-core-0-status"
+    },
+    {
+      "op": "write32",
+      "address": 4255842340,
+      "value": 131071
+    },
+    {
+      "op": "check-memory",
+      "buffer": 7,
+      "spans": [
+        [
+          0,
+          1024
+        ]
+      ],
+      "data": {
+        "file": "data/4312b1075d124ba6b6983bd8c68f8ceb61a2b042f6a1072f61ee2446af39f28e.bin",
+        "size": 1024,
+        "sha256": "4312b1075d124ba6b6983bd8c68f8ceb61a2b042f6a1072f61ee2446af39f28e"
+      },
+      "compare": {},
+      "label": "submit-5-buffer-7"
+    },
+    {
+      "op": "check-memory",
+      "buffer": 1,
+      "spans": [
+        [
+          0,
+          16384
+        ]
+      ],
+      "data": {
+        "file": "data/f877a6cc9f1fbef39e29715278d92bd3a7f1c04aab6467769b1508280c471c7a.bin",
+        "size": 16384,
+        "sha256": "f877a6cc9f1fbef39e29715278d92bd3a7f1c04aab6467769b1508280c471c7a"
+      },
+      "compare": {},
+      "label": "KV-4-tokens-K"
+    },
+    {
+      "op": "check-memory",
+      "buffer": 2,
+      "spans": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "data": {
+        "file": "data/a6b8026d219a15a0fefa052af0fc31c63f3de3e555d6bfe75965af175d1e8895.bin",
+        "size": 32768,
+        "sha256": "a6b8026d219a15a0fefa052af0fc31c63f3de3e555d6bfe75965af175d1e8895"
+      },
+      "compare": {},
+      "label": "KV-4-tokens-V"
+    },
+    {
+      "op": "write-memory",
+      "buffer": 1,
+      "offset": 0,
+      "data": {
+        "file": "data/d12c6a02b5d5d5d7d42305b5fb0b05fe2e491bfab433da9360f14556b23ef71d.bin",
+        "size": 1024,
+        "sha256": "d12c6a02b5d5d5d7d42305b5fb0b05fe2e491bfab433da9360f14556b23ef71d"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 2,
+      "offset": 0,
+      "data": {
+        "file": "data/10f2806984774cc6e238c73cac47e87c85fb967044be18a9dfab4cb1829049a6.bin",
+        "size": 8192,
+        "sha256": "10f2806984774cc6e238c73cac47e87c85fb967044be18a9dfab4cb1829049a6"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 2,
+      "offset": 8192,
+      "data": {
+        "file": "data/e3a22744384fdeadfd7e29620742de9e8fb03bdccf2c7804736b3474bd591402.bin",
+        "size": 64,
+        "sha256": "e3a22744384fdeadfd7e29620742de9e8fb03bdccf2c7804736b3474bd591402"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 1,
+      "offset": 8192,
+      "data": {
+        "file": "data/f843d93642f609f6491542cc554b38f3177c34225987f9599aba727d7b5441ee.bin",
+        "size": 1024,
+        "sha256": "f843d93642f609f6491542cc554b38f3177c34225987f9599aba727d7b5441ee"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 2,
+      "offset": 16384,
+      "data": {
+        "file": "data/b7b76d1952aa30fcbefb308ef500c0e6b2d03d9062615d8386dc4814fb62c6e9.bin",
+        "size": 8192,
+        "sha256": "b7b76d1952aa30fcbefb308ef500c0e6b2d03d9062615d8386dc4814fb62c6e9"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 2,
+      "offset": 24576,
+      "data": {
+        "file": "data/e3a22744384fdeadfd7e29620742de9e8fb03bdccf2c7804736b3474bd591402.bin",
+        "size": 64,
+        "sha256": "e3a22744384fdeadfd7e29620742de9e8fb03bdccf2c7804736b3474bd591402"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 3,
+      "offset": 0,
+      "data": {
+        "file": "data/90fc450aaa79aa709cf1e3523828ccc9fbac44944c4d4055c8127aac590829dd.bin",
+        "size": 3072,
+        "sha256": "90fc450aaa79aa709cf1e3523828ccc9fbac44944c4d4055c8127aac590829dd"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 3,
+      "offset": 4096,
+      "data": {
+        "file": "data/3a4301999234a8cfb80a6fecd2bbfbb6da250edb5080881b0396e9cf98c7d46d.bin",
+        "size": 3072,
+        "sha256": "3a4301999234a8cfb80a6fecd2bbfbb6da250edb5080881b0396e9cf98c7d46d"
+      }
+    },
+    {
+      "op": "write-memory",
+      "buffer": 4,
+      "offset": 0,
+      "data": {
+        "file": "data/3b9371bc193d797e380ddda9f9e22a522986ccff5992450133aa30dec4be4178.bin",
+        "size": 512,
+        "sha256": "3b9371bc193d797e380ddda9f9e22a522986ccff5992450133aa30dec4be4178"
+      }
+    },
+    {
+      "op": "set-space",
+      "core": 0,
+      "space": 0
+    },
+    {
+      "op": "write32",
+      "address": 4255842320,
+      "value": 1
+    },
+    {
+      "op": "write32",
+      "address": 4255846404,
+      "value": 14
+    },
+    {
+      "op": "write32",
+      "address": 4255854596,
+      "value": 14
+    },
+    {
+      "op": "write32",
+      "address": 4255842320,
+      "value": 4292542464
+    },
+    {
+      "op": "write32",
+      "address": 4255842324,
+      "value": 55
+    },
+    {
+      "op": "write32",
+      "address": 4255842336,
+      "value": 768
+    },
+    {
+      "op": "write32",
+      "address": 4255842340,
+      "value": 768
+    },
+    {
+      "op": "write32",
+      "address": 4255842352,
+      "value": 28674
+    },
+    {
+      "op": "write32",
+      "address": 4255842356,
+      "value": 0
+    },
+    {
+      "op": "write32",
+      "address": 4255842312,
+      "value": 1
+    },
+    {
+      "op": "write32",
+      "address": 4255842312,
+      "value": 0
+    },
+    {
+      "op": "wait32",
+      "address": 4255842344,
+      "mask": 131071,
+      "value": 512
+    },
+    {
+      "op": "check32",
+      "address": 4255842344,
+      "mask": 131071,
+      "value": 512,
+      "label": "submit-6-core-0-status"
+    },
+    {
+      "op": "write32",
+      "address": 4255842340,
+      "value": 131071
+    },
+    {
+      "op": "check-memory",
+      "buffer": 5,
+      "spans": [
+        [
+          0,
+          512
+        ]
+      ],
+      "data": {
+        "file": "data/0f960681edf5b3c33a9b5c7d8fbdeb925f7b7b2da90bbdd00193d6afa13b85a4.bin",
+        "size": 512,
+        "sha256": "0f960681edf5b3c33a9b5c7d8fbdeb925f7b7b2da90bbdd00193d6afa13b85a4"
+      },
+      "compare": {},
+      "label": "submit-6-buffer-5"
+    },
+    {
+      "op": "write-memory",
+      "buffer": 5,
+      "offset": 0,
+      "data": {
+        "file": "data/fd43e8d607f47b8762e34b3716b52ec93b7ba516c900da8fff48c1c0e60faa13.bin",
+        "size": 512,
+        "sha256": "fd43e8d607f47b8762e34b3716b52ec93b7ba516c900da8fff48c1c0e60faa13"
+      }
+    },
+    {
+      "op": "set-space",
+      "core": 0,
+      "space": 0
+    },
+    {
+      "op": "write32",
+      "address": 4255842320,
+      "value": 1
+    },
+    {
+      "op": "write32",
+      "address": 4255846404,
+      "value": 14
+    },
+    {
+      "op": "write32",
+      "address": 4255854596,
+      "value": 14
+    },
+    {
+      "op": "write32",
+      "address": 4255842320,
+      "value": 4292544256
+    },
+    {
+      "op": "write32",
+      "address": 4255842324,
+      "value": 549
+    },
+    {
+      "op": "write32",
+      "address": 4255842336,
+      "value": 768
+    },
+    {
+      "op": "write32",
+      "address": 4255842340,
+      "value": 768
+    },
+    {
+      "op": "write32",
+      "address": 4255842352,
+      "value": 28676
+    },
+    {
+      "op": "write32",
+      "address": 4255842356,
+      "value": 0
+    },
+    {
+      "op": "write32",
+      "address": 4255842312,
+      "value": 1
+    },
+    {
+      "op": "write32",
+      "address": 4255842312,
+      "value": 0
+    },
+    {
+      "op": "wait32",
+      "address": 4255842344,
+      "mask": 131071,
+      "value": 512
+    },
+    {
+      "op": "check32",
+      "address": 4255842344,
+      "mask": 131071,
+      "value": 512,
+      "label": "submit-7-core-0-status"
+    },
+    {
+      "op": "write32",
+      "address": 4255842340,
+      "value": 131071
+    },
+    {
+      "op": "check-memory",
+      "buffer": 7,
+      "spans": [
+        [
+          0,
+          1024
+        ]
+      ],
+      "data": {
+        "file": "data/2966c46dd8e0ba1dd07327979de8f349fcbe5631bb0b7d29c1fcc08663260ca4.bin",
+        "size": 1024,
+        "sha256": "2966c46dd8e0ba1dd07327979de8f349fcbe5631bb0b7d29c1fcc08663260ca4"
+      },
+      "compare": {},
+      "label": "submit-7-buffer-7"
+    },
+    {
+      "op": "check-memory",
+      "buffer": 1,
+      "spans": [
+        [
+          0,
+          16384
+        ]
+      ],
+      "data": {
+        "file": "data/a0020b425569e064e453b74e7769ca7786d9b811fba505f0b642f38b9b56f758.bin",
+        "size": 16384,
+        "sha256": "a0020b425569e064e453b74e7769ca7786d9b811fba505f0b642f38b9b56f758"
+      },
+      "compare": {},
+      "label": "KV-5-tokens-K"
+    },
+    {
+      "op": "check-memory",
+      "buffer": 2,
+      "spans": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "data": {
+        "file": "data/6cab8ee32f8f660e7c0a1f7636b01fe1caabdce05031399bacff99b1e152355b.bin",
+        "size": 32768,
+        "sha256": "6cab8ee32f8f660e7c0a1f7636b01fe1caabdce05031399bacff99b1e152355b"
+      },
+      "compare": {},
+      "label": "KV-5-tokens-V"
+    }
+  ],
+  "provenance": {
+    "hardware": "RK3588 OPi 5 Plus",
+    "captured_at": "2026-12-12T09:24:21.249251+00:00",
+    "driver": "RKNPU driver: v0.9.6",
+    "workload": "rknpu2-attention DIRECTORY gqa",
+    "runtime": "rknpu2_matmul_open 9535ae0c738b8629d76590eb9bc8d0ee27436513",
+    "license": "GPL-2.0-or-later",
+    "kv": "N16/K32 FP16 K and V layouts; CPU-packed data independently checked against fixed workload inputs"
+  }
+}

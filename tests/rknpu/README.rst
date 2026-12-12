@@ -22,8 +22,9 @@ samples from the QEMU source directory::
   meson test -C build qtest-aarch64/rknpu-difftest-test --print-errorlogs
 
 The samples cover FP16 matrix multiplication (``D = A * B``), fused DPU
-addition (``D = A * B + C``), W4A4/W4A8 Split-K partials, and BF16/TF32
-matrix multiplication. They compare tensors and completion registers
+addition (``D = A * B + C``), W4A4/W4A8 Split-K partials, BF16/TF32
+matrix multiplication, and GQA/MHA prefill with two decode steps.
+They compare tensors and completion registers
 against recordings from an Orange Pi 5 Plus using vendor rknpu 0.9.6.
 These tests run on the host without a board or guest image.
 
@@ -212,6 +213,45 @@ special values; ``PROBE=2`` checks half-way rounding and ``PROBE=3`` checks
 overflow.
 CBUF reuse and NaN probes must capture the preceding submissions that
 initialize their state; a device reset retains CBUF contents.
+
+Attention and KV cache
+~~~~~~~~~~~~~~~~~~~~~
+
+``rknpu2-attention.c`` uses the same open library. Build it as
+``rknpu2-matmul.c``, adding ``-lm``. Its arguments are ``DIRECTORY MODE``:
+``gqa`` selects four query heads and two KV heads of dimension 32;
+``mha`` selects four heads of dimension 64; ``mask`` also excludes token 1.
+Each case uses three prefill tokens followed by two single-token decode
+steps and compares the result with a CPU reference (absolute tolerance 0.01)::
+
+  sudo python3 capture.py --output /path/to/gqa \
+      --preload ./capture-rknpu.so -- ./rknpu2-attention /path/to/gqa gqa
+
+The recorded NPU stages are QK/PV matmuls and, when selected by the library,
+DPU LUT exponential. The CPU packs K/V, prepares masks and centered scores,
+and normalizes PV results; some sequences use CPU exponential. PPU is not
+used. The two fixtures compare NPU outputs and packed FP16 K/V after each
+step byte for byte. K uses token groups of 16 and channel groups of 32;
+V uses channel groups of 16 and token groups of 32, with a denominator
+channel appended by the library. The original runtime also quantizes
+projection inputs and scales/reduces their INT32 NPU outputs on the CPU.
+
+For the Linux functional test, build the library's ``rk_npu_matmul_static``
+target and statically link the workload on an AArch64 system. It runs all
+three cases when used as init::
+
+  cc -std=gnu11 -O2 -static -march=armv8.2-a+fp16 \
+      -I/path/to/rknpu2_matmul_open/include workloads/rknpu2-attention.c \
+      /path/to/rknpu2_matmul_open/build/librk_npu_matmul.a \
+      -lstdc++ -lgomp -lm -lpthread -o init
+  printf 'init\n' | cpio -o -H newc | gzip > attention.cpio.gz
+
+Copy the initramfs to the host and select the functional test::
+
+  QEMU_TEST_RKNPU_ATTENTION_INITRAMFS=/path/to/attention.cpio.gz \
+  QEMU_TEST_QEMU_BINARY="$PWD/build/qemu-system-aarch64" \
+      build/run python3 tests/functional/aarch64/test_rk3588_rknpu.py \
+      RK3588RKNPU.test_attention_kv
 
 RKNN Runtime
 ~~~~~~~~~~~~
